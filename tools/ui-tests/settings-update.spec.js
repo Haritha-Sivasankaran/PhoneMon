@@ -56,3 +56,19 @@ test('while the update runs the button says so and cannot be pressed again', asy
   await expect(top).toHaveText('Updating…');
   await expect(top).toBeDisabled();
 });
+
+// Before the first successful check there is no latest release to compare with, so the card must not claim the
+// installed versions are current (the agent reports latest=null and no update until a check succeeds).
+test('before the first successful check the Updates card does not say "up to date"', async ({ page }) => {
+  await open(page, status({ latest: null, lastCheck: null }));
+  await page.goto('/settings/#general');
+  const info = page.locator('#updInfo');
+  await expect(info).toContainText('awaiting first update check');
+  await expect(info).not.toContainText('up to date');
+});
+
+test('after a successful check with nothing newer the Updates card says "up to date"', async ({ page }) => {
+  await open(page, status({ latest: '0.9.22' }));
+  await page.goto('/settings/#general');
+  await expect(page.locator('#updInfo')).toContainText('(up to date)');
+});
