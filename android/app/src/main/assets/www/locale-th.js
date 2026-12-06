@@ -794,6 +794,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.adv.agent": "ตัวแทน",
       "s.adv.phoneApp": "แอพมือถือ",
       "s.adv.upToDate": "(ปรับปรุงใหม่)",
+      "s.adv.awaitingCheck": "(รอการตรวจสอบการอัปเดตครั้งแรก)",
       "s.adv.needsUsb": "(ต้องการ USB)",
       "s.adv.notInstalledCopy": "ไม่ใช่สำเนาที่ติดตั้งไว้, ปรับปรุงตัวมันเองจาก% LOCALAPPDATA%\\ PhoneMon\\ app",
       "s.adv.notSeenYet": "ยังไม่เห็น",
